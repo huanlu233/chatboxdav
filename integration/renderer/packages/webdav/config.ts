@@ -16,12 +16,13 @@ export const emptyWebDavConfig: WebDavConfig = {
 export async function loadWebDavConfig(): Promise<WebDavConfig> {
   const stored = await platform.getStoreValue(CONFIG_KEY)
   if (!stored || typeof stored !== 'object') return { ...emptyWebDavConfig }
+  const values = stored as Record<string, unknown>
   return {
-    serverUrl: typeof stored.serverUrl === 'string' ? stored.serverUrl : '',
-    remotePath: typeof stored.remotePath === 'string' ? stored.remotePath : 'Chatbox',
-    username: typeof stored.username === 'string' ? stored.username : '',
-    password: sessionPassword ?? (typeof stored.password === 'string' ? stored.password : ''),
-    rememberPassword: stored.rememberPassword === true,
+    serverUrl: typeof values.serverUrl === 'string' ? values.serverUrl : '',
+    remotePath: typeof values.remotePath === 'string' ? values.remotePath : 'Chatbox',
+    username: typeof values.username === 'string' ? values.username : '',
+    password: sessionPassword ?? (typeof values.password === 'string' ? values.password : ''),
+    rememberPassword: values.rememberPassword === true,
   }
 }
 

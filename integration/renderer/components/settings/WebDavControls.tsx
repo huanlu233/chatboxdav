@@ -76,7 +76,7 @@ export function WebDavControls() {
     <>
       <SettingsSection title="WebDAV">
         <SettingRow
-          id="webdav-server"
+          settingId="webdav-server"
           label={t('WebDAV address')}
           controlLayout="block"
           control={(id) => (
@@ -93,7 +93,7 @@ export function WebDavControls() {
           )}
         />
         <SettingRow
-          id="webdav-folder"
+          settingId="webdav-folder"
           label={t('WebDAV folder')}
           controlLayout="block"
           control={(id) => (
@@ -106,7 +106,7 @@ export function WebDavControls() {
           )}
         />
         <SettingRow
-          id="webdav-username"
+          settingId="webdav-username"
           label={t('Username')}
           controlLayout="block"
           control={(id) => (
@@ -122,7 +122,7 @@ export function WebDavControls() {
           )}
         />
         <SettingRow
-          id="webdav-password"
+          settingId="webdav-password"
           label={t('Password / app password')}
           controlLayout="block"
           control={(id) => (
@@ -201,7 +201,7 @@ export function WebDavControls() {
           </Stack>
         </Box>
         <SettingRow
-          id="webdav-projects"
+          settingId="webdav-projects"
           label={t('WebDAV projects')}
           controlLayout="block"
           control={
