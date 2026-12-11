@@ -9,7 +9,7 @@ export function replaceOnce(code, before, after, label) {
 export function transformSource(code, path, translations = {}) {
   const once = (before, after) => { code = replaceOnce(code, before, after, path) }
   if (path === 'src/renderer/components/settings/DataSections.tsx') {
-    once("return <BackupControls />", 'return <><WebDavControls /><BackupControls /></>')
+    once("      <BackupControls />\n      <DeepSeekImportControls />", "      <WebDavControls />\n      <BackupControls />\n      <DeepSeekImportControls />")
     code = "import { WebDavControls } from './WebDavControls'\n" + code
   } else if (path === 'src/renderer/components/layout/Toolbar.tsx') {
     once('const items: ActionMenuItemProps[] = [', `const items: ActionMenuItemProps[] = [
@@ -26,13 +26,18 @@ export function transformSource(code, path, translations = {}) {
   } else if (path === 'src/renderer/components/DbSchemaGuardDialog.tsx') {
     once('buildChatboxUrl(`/redirect_app/check_update/${language}`)', 'RELEASES_URL')
     code = "import { RELEASES_URL } from '@/packages/webdav/updates'\n" + code
-  } else if (path === 'src/renderer/routes/about.tsx') {
+  } else if (path === 'src/renderer/components/settings/UpdateStatus.tsx') {
     const old = 'buildChatboxUrl(`/redirect_app/check_update/${language}`)'
-    if (code.split(old).length !== 3) throw new Error('Upstream update-link contract changed')
-    code = code.replaceAll(old, 'RELEASES_URL')
+    once(old, 'RELEASES_URL')
     code = "import { RELEASES_URL } from '@/packages/webdav/updates'\n" + code
-    once('Chatbox {', 'ChatboxDAV {')
-    once('https://github.com/chatboxai/chatbox', 'https://github.com/huanlu233/chatboxdav')
+  } else if (path === 'src/renderer/routes/settings/about.tsx') {
+    const oldUrl = 'https://github.com/chatboxai/chatbox'
+    const oldName = 'chatboxai/chatbox'
+    if (code.split(oldUrl).length !== 3 || code.split(oldName).length !== 5) {
+      throw new Error('Upstream GitHub link contract changed')
+    }
+    code = code.replaceAll(oldUrl, 'https://github.com/huanlu233/chatboxdav')
+      .replaceAll(oldName, 'huanlu233/chatboxdav')
   } else {
     const locale = path.match(/^packages\/chatbox-i18n\/src\/locales\/([^/]+)\/translation.json$/)?.[1]
     if (!locale || !translations[locale]) return null
@@ -50,7 +55,8 @@ export const hookPaths = [
   'src/renderer/components/layout/Toolbar.tsx',
   'src/renderer/app/renderer-backup.ts',
   'src/renderer/hooks/useVersion.ts',
-  'src/renderer/routes/about.tsx',
+  'src/renderer/components/settings/UpdateStatus.tsx',
+  'src/renderer/routes/settings/about.tsx',
   'src/renderer/components/DbSchemaGuardDialog.tsx',
 ]
 

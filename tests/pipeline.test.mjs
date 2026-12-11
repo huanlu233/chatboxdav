@@ -56,6 +56,13 @@ test('missing or ambiguous integration anchors block a release', () => {
   assert.throws(() => replaceOnce('c', 'a', 'b', 'test'))
   assert.equal(replaceOnce('a', 'a', 'b', 'test'), 'b')
 })
+
+test('upstream checkout protects native modules from text conversion', () => {
+  const prepare = readFileSync(resolve(root, 'scripts/prepare.mjs'), 'utf8')
+  assert.match(prepare, /--no-checkout/)
+  assert.match(prepare, /appendFileSync\(attributes, '\*\.node -text\\n'\)/)
+})
+
 test('unrelated upstream sources are never transformed', () => {
   assert.equal(transformSource('unchanged', 'packages/chatbox-core/src/index.ts'), null)
   assert.equal(transformSource('unchanged', 'src/main/main.ts'), null)
