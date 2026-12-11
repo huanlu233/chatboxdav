@@ -17,6 +17,15 @@ it('keeps an unremembered password only in memory, outside exported application 
   expect((await loadWebDavConfig()).password).toBe('secret')
 })
 
+it('reads stored settings as untrusted object data with safe field defaults', async () => {
+  storage.getStoreValue.mockResolvedValue({ serverUrl: 42, remotePath: '/dav', username: null, password: false, rememberPassword: true })
+  expect(await loadWebDavConfig()).toEqual({
+    ...emptyWebDavConfig,
+    remotePath: '/dav',
+    rememberPassword: true,
+  })
+})
+
 it('removes a previously remembered password when remembering is switched off', async () => {
   const config = {
     ...emptyWebDavConfig,
