@@ -76,6 +76,7 @@ test('all pinned upstream hooks remain compatible', { skip: !existsSync(upstream
     if (path.endsWith('about.tsx')) assert.ok(!transformed.includes('/redirect_app/check_update/'))
     if (path.endsWith('DbSchemaGuardDialog.tsx')) assert.ok(!transformed.includes('/redirect_app/check_update/'))
     if (path.endsWith('renderer-backup.ts')) assert.ok(transformed.includes('webdavExporter(platform.exporter)'))
+    if (path.endsWith('/lmstudio.ts')) assert.match(transformed, /useProxy: config\.dependencies\.platformType === 'mobile' \|\| config\.providerSetting\.useProxy/)
   }
 })
 test('translation additions cannot overwrite different upstream strings', () => {

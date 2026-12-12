@@ -26,6 +26,11 @@ export function transformSource(code, path, translations = {}) {
   } else if (path === 'src/renderer/components/DbSchemaGuardDialog.tsx') {
     once('buildChatboxUrl(`/redirect_app/check_update/${language}`)', 'RELEASES_URL')
     code = "import { RELEASES_URL } from '@/packages/webdav/updates'\n" + code
+  } else if (path === 'src/shared/providers/definitions/lmstudio.ts') {
+    once(
+      "        stream: config.settings.stream,\n      },",
+      "        stream: config.settings.stream,\n        useProxy: config.dependencies.platformType === 'mobile' || config.providerSetting.useProxy,\n      },",
+    )
   } else if (path === 'src/renderer/components/settings/UpdateStatus.tsx') {
     const old = 'buildChatboxUrl(`/redirect_app/check_update/${language}`)'
     once(old, 'RELEASES_URL')
@@ -58,6 +63,7 @@ export const hookPaths = [
   'src/renderer/components/settings/UpdateStatus.tsx',
   'src/renderer/routes/settings/about.tsx',
   'src/renderer/components/DbSchemaGuardDialog.tsx',
+  'src/shared/providers/definitions/lmstudio.ts',
 ]
 
 export function webdavIntegration(upstream, distributionRoot) {

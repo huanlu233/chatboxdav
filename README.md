@@ -15,7 +15,7 @@ ChatboxDAV is an independent Android distribution of [Chatbox](https://github.co
 
 - `webdav-module/`: HTTP client, redirect/security logic, Capacitor plugin, isolated tests.
 - `integration/renderer/`: WebDAV dialogs, settings, selective backup/import and distribution update checker.
-- `integration/plugin.mjs`: six fail-closed, in-memory build hooks that call the extension from Settings, the conversation menu, backup delivery and both update entry points. They do not replace upstream backup algorithms.
+- `integration/plugin.mjs`: eight fail-closed, in-memory build hooks that call the extension from Settings, the conversation menu, backup delivery, both update entry points and mobile LM Studio transport. They do not replace upstream backup algorithms.
 - `scripts/verify-upstream.mjs`: refuses any changed upstream tracked file or mismatched commit.
 - `scripts/guard-release-patch.mjs`: restricts published source patches to WebDAV integration files and prevents changes to Chatbox upstream code.
 
