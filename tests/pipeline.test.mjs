@@ -79,6 +79,10 @@ test('all pinned upstream hooks remain compatible', { skip: !existsSync(upstream
     if (path.endsWith('/lmstudio.ts')) assert.match(transformed, /useProxy: config\.dependencies\.platformType === 'mobile' \|\| config\.providerSetting\.useProxy/)
   }
 })
+test('full upstream unit tests load the integration Vitest hooks', () => {
+  const validate = readFileSync(resolve(root, 'scripts/validate.mjs'), 'utf8')
+  assert.match(validate, /test:unit', '--config', 'chatboxdav\.vitest\.config\.ts'/)
+})
 test('translation additions cannot overwrite different upstream strings', () => {
   assert.throws(() => transformSource('{"x":"original"}', 'packages/chatbox-i18n/src/locales/en/translation.json', { en: { x: 'changed' } }))
 })
