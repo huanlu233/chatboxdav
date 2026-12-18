@@ -1,8 +1,8 @@
 {
   "repository": "chatboxai/chatbox",
-  "tag": "v1.25.0",
-  "commit": "1120dbe63fce3928f7ec0dd59430cd4269f1b2b9",
-  "releaseId": 477997776,
-  "distributionVersion": "1.0.7",
-  "versionCode": 8
+  "tag": "v1.25.1",
+  "commit": "4d524f2636a9ee6698013b4c821d9e6a23aa9b6e",
+  "releaseId": 487375181,
+  "distributionVersion": "1.0.8",
+  "versionCode": 9
 }
