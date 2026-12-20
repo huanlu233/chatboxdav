@@ -54,4 +54,4 @@ Set `PNPM_CLI` to an absolute portable `pnpm.cjs` path when pnpm is not on PATH.
 
 ## Verification scope
 
-Tests cover selected-conversation export, renamed projects, selected-project import, partial import errors, cancellation, redirect credential stripping and distribution version comparison. Automated tests and successful compilation are not a substitute for physical Android device testing.
+Tests cover selected-conversation export, renamed projects, selected-project import, partial import errors, cancellation, redirect credential stripping and distribution version comparison. Automated tests and successful compilation are not a substitute for physical Android device testing
